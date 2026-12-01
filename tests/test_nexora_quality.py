@@ -393,6 +393,23 @@ report("Aucun lien WhatsApp collé au milieu d'une phrase des pages légales",
 report("Coordonnées cohérentes partout (même e-mail, même numéro WhatsApp)",
        all(set(re.findall(r"[\w.]+@[\w.]+\.\w+", p.src)) <= {"nexoraentre1@gmail.com"} and set(re.findall(r"wa\.me/(\d+)", p.src)) <= {"2290197802792"} for p in pages.values()))
 
+# ---------------------------------------------------------------------------
+# POSITIONNEMENT ET IDENTITÉ : un ton d'entreprise, pas de start-up « IA »
+# ---------------------------------------------------------------------------
+section("POSITIONNEMENT ET IDENTITÉ")
+ia_word = re.compile(r"\bIA\b|intelligence artificielle", re.I)
+heads = {r: " ".join([p.title] + [p.meta(*k) or "" for k in [("name", "description"), ("property", "og:title"), ("property", "og:description")]]) for r, p in pages.items()}
+with_ia = [r for r, h in heads.items() if ia_word.search(h)]
+report("Aucune mention d'« IA » dans les titres et descriptions (moteurs de recherche, aperçus de partage)", not with_ia, str(with_ia))
+visible_ia = sum(len(ia_word.findall(re.sub(r"<[^>]+>", " ", pages[r].src))) for r in ALL_HTML if r not in {"pages/legal.html", "pages/cgv.html"})
+report(f"L'IA reste un moyen, pas un argument : 2 mentions au plus dans le texte visible, hors textes juridiques ({visible_ia} trouvée(s))", visible_ia <= 2, str(visible_ia))
+logo_ok = all(
+    len([a for a in p.find("img") if "brand-logo" in a.get("class", "") and a.get("src", "").endswith("assets/logo/nexora-logo.svg") and a.get("alt") == "Nexora"]) == 2
+    for p in pages.values())
+report("Logo vectoriel (SVG) avec texte alternatif « Nexora » dans l'en-tête et le pied de page de chaque page", logo_ok)
+report("Icône vectorielle (favicon.svg) déclarée sur toutes les pages", all(any(a.get("rel") == "icon" and a.get("type") == "image/svg+xml" for a in p.find("link")) for p in pages.values()))
+report("Palette sobre : plus de cyan néon dans la feuille de style", not re.search(r"cyan|#2fd6f0|#6ee6f7|#bfeff6", css, re.I))
+
 print("\n" + "=" * 66)
 print(f"RÉSULTAT GLOBAL : {passed} tests réussis / {passed + failed}")
 print("TOUS LES CONTRÔLES SONT AU VERT." if failed == 0 else f"ATTENTION : {failed} point(s) à corriger.")
