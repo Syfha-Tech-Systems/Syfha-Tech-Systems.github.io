@@ -37,7 +37,7 @@ poids des pages), liens et ancres cassés, balises de partage (Open Graph, Twitt
 │   ├── js/main.js           Menu mobile, apparition au défilement, formulaire
 │   └── assets/              Logo, images (WebP), polices (auto-hébergées), image de partage
 ├── tests/test_nexora_quality.py
-├── brand/                   Logo d'origine (non publié)
+├── brand/                   Logo d'origine et sources des visuels du portfolio (non publiés)
 ├── vercel.json              En-têtes de sécurité, dossier publié
 └── README.md
 ```
@@ -56,6 +56,7 @@ Chaque `git push` sur `main` redéploie le site.
 | Couleurs | Variables en tête de `public/css/style.css` (`:root`) |
 | Polices | `public/assets/fonts/` (Fraunces pour les titres, Figtree pour le texte, licence OFL) |
 | Textes d'une page | Directement dans le fichier `.html` correspondant |
+| Visuels du portfolio | `public/assets/projects/` (WebP, 3:2). Les maquettes « épargne collective » et « agent WhatsApp » sont dessinées dans `brand/mockups/*.html` : modifier le fichier, l'ouvrir dans un navigateur à 1200 × 800 et exporter une capture. À remplacer par de vraies captures dès qu'elles existent. |
 
 ## Formulaire de contact
 
