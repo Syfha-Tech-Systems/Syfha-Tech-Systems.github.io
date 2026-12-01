@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>__SITE_URL__/</loc></url>
-  <url><loc>__SITE_URL__/pages/services.html</loc></url>
-  <url><loc>__SITE_URL__/pages/projects.html</loc></url>
-  <url><loc>__SITE_URL__/pages/about.html</loc></url>
-  <url><loc>__SITE_URL__/pages/contact.html</loc></url>
-  <url><loc>__SITE_URL__/pages/legal.html</loc></url>
-  <url><loc>__SITE_URL__/pages/cgv.html</loc></url>
-  <url><loc>__SITE_URL__/pages/privacy.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/services.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/projects.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/about.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/contact.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/legal.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/cgv.html</loc></url>
+  <url><loc>https://nexora-red-omega.vercel.app/pages/privacy.html</loc></url>
 </urlset>

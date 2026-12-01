@@ -209,8 +209,10 @@ if shutil.which("node"):
 # PIÈGE 3 : réutiliser les standards plutôt que réinventer
 # ---------------------------------------------------------------------------
 section("PIÈGE 3 : standards natifs, zéro dépendance")
+LOADED_RELS = {"stylesheet", "preload", "prefetch", "modulepreload", "icon", "apple-touch-icon", "manifest"}
 external = [(r, a.get("src") or a.get("href")) for r, p in pages.items() for t, a in p.tags
-            if t in {"script", "link"} and re.match(r"^(https?:)?//", a.get("src") or a.get("href") or "")]
+            if (t == "script" or (t == "link" and a.get("rel") in LOADED_RELS))
+            and re.match(r"^(https?:)?//", a.get("src") or a.get("href") or "")]
 report("Aucune ressource externe chargée (ni CDN, ni police tierce, ni script tiers)", not external, str(external))
 report("Mise en page CSS Grid + Flexbox natifs", "display: grid" in css and "display: flex" in css)
 report("FAQ en <details> natif, révélation par IntersectionObserver (pas de bibliothèque)", "<details>" in read("pages/services.html") and "IntersectionObserver" in js)
