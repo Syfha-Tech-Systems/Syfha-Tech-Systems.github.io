@@ -1,0 +1,31 @@
+/* Chargé uniquement quand JavaScript est désactivé (via <noscript>).
+   Le menu s'affiche alors à plat sous le logo, sans bouton. */
+@media (max-width: 59.99em) {
+  .site-header {
+    position: static;
+  }
+  .header-inner {
+    flex-wrap: wrap;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .nav {
+    display: block;
+    position: static;
+    flex: 1 1 100%;
+    max-height: none;
+    padding: 0 0 1.25rem;
+    background: transparent;
+    border: 0;
+  }
+  .nav a:not(.btn) {
+    min-height: 48px;
+    font-size: 1.1rem;
+  }
+}
+
+.wa-fab {
+  opacity: 1;
+  visibility: visible;
+}

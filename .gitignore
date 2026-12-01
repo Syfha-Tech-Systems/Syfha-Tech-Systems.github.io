@@ -1,0 +1,16 @@
+# Secrets : ne jamais versionner
+token*
+*.token
+.env
+.env.*
+*.pem
+*.key
+uploads/
+
+# Divers
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
