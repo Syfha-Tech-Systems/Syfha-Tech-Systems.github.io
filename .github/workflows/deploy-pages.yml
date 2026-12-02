@@ -1,0 +1,54 @@
+# Publie le site sur GitHub Pages à chaque envoi sur main.
+#
+# Réglage unique à faire une fois, dans le dépôt :
+#   Settings > Pages > Source > « GitHub Actions »
+#
+# Le site est 100 % statique : aucune installation, aucun serveur.
+# scripts/build.py adapte les adresses de partage et les chemins de la page 404
+# au sous-dossier du dépôt, ce qui rend la publication correcte y compris sur
+# une adresse du type https://votre-compte.github.io/mon-depot/.
+
+name: Publier sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Préparer le site
+        run: python3 scripts/build.py --out dist
+
+      - name: Vérifier la qualité
+        run: python3 tests/test_syfha_quality.py
+
+      - name: Publier le dossier
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne
+        id: deployment
+        uses: actions/deploy-pages@v4

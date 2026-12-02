@@ -1,77 +1,116 @@
-# Nexora — site vitrine
+# SYFHA Tech Systems — site vitrine
 
-Site statique (HTML, CSS, un peu de JavaScript), sans framework ni étape de build.
-Les pages publiées sont dans `public/`. Tout le reste (tests, logo d'origine, documentation) reste hors du site.
+Site statique (HTML, CSS, un peu de JavaScript), sans framework, sans base de données
+et sans serveur : les pages publiées dans `docs/` fonctionnent telles quelles sur
+n'importe quel hébergeur statique (GitHub Pages, Vercel, un simple dossier).
+
+Seul le formulaire de contact s'appuie sur un service externe (FormSubmit) pour
+transformer la demande en e-mail. Tout le reste est autonome.
 
 ## Aperçu en local
 
 ```bash
-python3 -m http.server 8000 --directory public
+python3 -m http.server 8000 --directory docs
 # puis ouvrir http://localhost:8000
 ```
 
 ## Contrôle qualité
 
 ```bash
-python3 tests/test_nexora_quality.py
+python3 tests/test_syfha_quality.py
 ```
 
-La suite vérifie, sans rien installer : sécurité (pas de secret, CSP stricte, aucun style ni script en ligne, liens sortants),
-standards modernes, accessibilité (labels, cibles tactiles, contrastes de structure), performance (dimensions des images,
-poids des pages), liens et ancres cassés, balises de partage (Open Graph, Twitter), cohérence de l'en-tête et du pied de page.
+La suite vérifie, sans rien installer : sécurité (pas de secret, CSP stricte, aucun style
+ni script en ligne, liens sortants), standards modernes, accessibilité (labels, cibles
+tactiles), performance (dimensions des images, poids des pages), liens et ancres cassés,
+balises de partage, cohérence de l'en-tête et du pied de page, et la présence du nom et
+du numéro de téléphone attendus.
+
+## Publier le site
+
+### 1. GitHub Pages (recommandé)
+
+Le dépôt contient déjà le workflow `.github/workflows/deploy-pages.yml`. Une seule
+manipulation, une fois pour toutes :
+
+> **Settings → Pages → Source → « GitHub Actions »**
+
+Ensuite chaque `git push` sur `main` republie le site automatiquement.
+
+Le workflow exécute `scripts/build.py`, qui prépare une copie correcte pour
+l'adresse finale : les balises de partage (canonical, Open Graph, sitemap, robots)
+et les chemins de la page 404 sont adaptés au sous-dossier du dépôt. C'est ce qui
+rend la publication juste sur une adresse du type
+`https://votre-compte.github.io/mon-depot/`.
+
+Pour tester la préparation en local :
+
+```bash
+python3 scripts/build.py --site https://votre-compte.github.io/mon-depot --base /mon-depot --out dist
+python3 -m http.server 8000 --directory dist
+```
+
+### 2. Déploiement Vercel (actuellement en production)
+
+Le projet Vercel est relié à ce dépôt et publie le dossier `docs/` (voir `vercel.json`).
+Chaque `git push` sur `main` redéploie. Aucune étape de build côté Vercel.
+
+### 3. Tout autre hébergement statique
+
+Copier le contenu de `docs/`, ou celui de `dist/` après avoir lancé `scripts/build.py`
+avec l'adresse de destination.
 
 ## Structure
 
 ```text
 .
-├── public/                  ← le site (c'est ce dossier qui est publié)
+├── docs/                  ← le site (c'est ce dossier qui est publié)
 │   ├── index.html           Accueil : offre, services, réalisations, méthode, contact
-│   ├── 404.html
-│   ├── pages/
-│   │   ├── services.html    Les 4 services en détail, exemples par métier, FAQ
-│   │   ├── projects.html    Réalisations
-│   │   ├── about.html       À propos (façon de travailler, vision et mission)
-│   │   ├── contact.html     Formulaire + WhatsApp + e-mail
-│   │   ├── legal.html · cgv.html · privacy.html
+│   ├── 404.html             Page introuvable
+│   ├── pages/               services · réalisations · à propos · contact · mentions légales · CGV · confidentialité
 │   ├── css/style.css        Feuille de style unique (nojs.css : repli sans JavaScript)
 │   ├── js/main.js           Menu mobile, apparition au défilement, formulaire
-│   └── assets/              Logo (SVG), icônes, images (WebP), polices (auto-hébergées), image de partage
-├── tests/test_nexora_quality.py
-├── brand/                   Logos prêts à l'emploi, ancien logo et sources des visuels du portfolio (non publiés)
-├── vercel.json              En-têtes de sécurité, dossier publié
+│   ├── assets/              Logo (SVG), icônes, images (WebP), polices, image de partage
+│   ├── robots.txt · sitemap.xml · .nojekyll
+│
+├── scripts/build.py       Prépare une copie publiable pour un hôte donné
+├── .github/workflows/     Publication automatique sur GitHub Pages
+├── tests/test_syfha_quality.py
+├── brand/                 Logos prêts à l'emploi, anciennes marques, sources des visuels (non publiés)
+├── vercel.json            En-têtes de sécurité, dossier publié
 └── README.md
 ```
 
-## Déploiement (Vercel)
-
-Aucun build : le projet Vercel utilise `public` comme dossier de sortie (déjà défini dans `vercel.json`).
-Chaque `git push` sur `main` redéploie le site.
-
-## Changer une information
+## Modifier quelque chose
 
 | Quoi | Où |
 | :-- | :-- |
-| E-mail ou numéro WhatsApp | Rechercher `nexoraentre1@gmail.com` et `2290197802792` dans `public/`, `js/main.js` compris |
-| Nom de domaine | Rechercher l'ancien domaine dans `public/` (balises `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`) puis relancer les tests |
-| Couleurs | Variables en tête de `public/css/style.css` (`:root`) : bleu nuit, papier, ambre pour les boutons et le point du logo, bleu-vert pour les liens |
-| Logo | Le logo du site est `public/assets/logo/nexora-logo.svg` (le mot « Nexora » avec son point ambre, tracés vectoriels, aucune police requise). `brand/logo/` contient les versions sur fond clair et sombre (SVG et PNG), le monogramme « N. » et un avatar 512 px pour WhatsApp et les réseaux. L'ancien logo est conservé dans `brand/nexora-logo-original.png`. |
-| Polices | `public/assets/fonts/` (Fraunces pour les titres, Figtree pour le texte, licence OFL) |
+| Nom de l'entreprise | Rechercher `SYFHA Tech Systems` dans `docs/` (titres, textes, balises de partage) |
+| Numéro WhatsApp / téléphone | Rechercher `2290143184706` et `43 18 47 06` dans `docs/`, `js/main.js` compris |
+| Adresse e-mail | Rechercher `nexoraentre1@gmail.com` dans `docs/` et mettre à jour `docs/js/main.js` + l'action du formulaire. **C'est l'adresse qui reçoit les demandes : penser à l'activer chez FormSubmit.** |
+| Nom de domaine | Rechercher `nexora-red-omega.vercel.app` dans `docs/` (canonical, og:url, og:image, sitemap, robots) puis relancer les tests |
+| Couleurs | Variables en tête de `docs/css/style.css` (`:root`) : bleu nuit, papier, ambre pour les boutons et le point du logo, bleu-vert pour les liens |
+| Logo | `docs/assets/logo/syfha-logo.svg`. `brand/logo/` contient les versions sur fond clair et sombre (SVG et PNG), le monogramme « S. » et un avatar 512 px pour WhatsApp et les réseaux. |
+| Polices | `docs/assets/fonts/` (Fraunces pour les titres, Figtree pour le texte, licence OFL dans `OFL.txt`) |
 | Textes d'une page | Directement dans le fichier `.html` correspondant |
-| Visuels du portfolio | `public/assets/projects/` (WebP, 3:2). Les maquettes « épargne collective » et « agent WhatsApp » sont dessinées dans `brand/mockups/*.html` : modifier le fichier, l'ouvrir dans un navigateur à 1200 × 800 et exporter une capture. À remplacer par de vraies captures dès qu'elles existent. |
+| Visuels du portfolio | `docs/assets/projects/` (WebP). Les maquettes « épargne collective » et « agent WhatsApp » sont dessinées dans `brand/mockups/*.html` : modifier le fichier, l'ouvrir dans un navigateur à 1200 × 800 et exporter une capture. À remplacer par de vraies captures dès qu'elles existent. |
 
 ## Formulaire de contact
 
-Le formulaire envoie les messages à `nexoraentre1@gmail.com` via [FormSubmit](https://formsubmit.co).
-**À la toute première utilisation**, FormSubmit envoie un e-mail d'activation à cette adresse : il faut cliquer sur le lien
-qu'il contient. Tant que ce n'est pas fait, le site affiche honnêtement un message d'échec avec les liens WhatsApp et e-mail.
+Les demandes partent vers `nexoraentre1@gmail.com` via [FormSubmit](https://formsubmit.co).
+**À la toute première utilisation**, FormSubmit envoie un e-mail d'activation à cette
+adresse : il faut cliquer sur le lien qu'il contient. Tant que ce n'est pas fait, le site
+affiche honnêtement un message d'échec avec les liens WhatsApp et e-mail, et rien ne se
+perd en silence.
 
 ## À compléter avant la mise en ligne officielle
 
-`public/pages/legal.html` contient un commentaire HTML listant les mentions obligatoires manquantes
-(forme juridique, numéro d'immatriculation, adresse, directeur de la publication).
+`docs/pages/legal.html` contient un commentaire HTML listant les mentions obligatoires
+manquantes (forme juridique, numéro d'immatriculation, adresse, directeur de la publication).
 
 ## Respect de la vie privée
 
-Le site n'utilise aucun cookie, aucun outil de mesure d'audience et aucune ressource externe (les polices sont hébergées avec le site).
-Il n'y a donc pas de bandeau de consentement. Si un outil de mesure est ajouté un jour, il faudra remettre un bandeau
-et mettre à jour `public/pages/privacy.html`.
+Le site n'utilise aucun cookie, aucun outil de mesure d'audience et aucune ressource
+externe (les polices sont hébergées avec le site). Il n'y a donc pas de bandeau de
+consentement. Si un outil de mesure est ajouté un jour, il faudra remettre un bandeau
+et mettre à jour `docs/pages/privacy.html`.
