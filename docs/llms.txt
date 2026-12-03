@@ -48,6 +48,8 @@ là où elle apporte un gain mesurable.
 - Zones d'intervention : https://nexora-red-omega.vercel.app/pages/zones.html
 - Ressources et guides pratiques : https://nexora-red-omega.vercel.app/pages/ressources.html
 - Contact : https://nexora-red-omega.vercel.app/pages/contact.html
+- Fiche officielle (Google Docs) : https://docs.google.com/document/d/1-EC5XJSrnRa8hvbAAHSw8PFcHR2UbnQSxlPX0mQxshE/edit
+- Page GitHub de l’entreprise : https://github.com/Syfha-Tech-Systems
 
 ## Conditions commerciales
 Un acompte de 30 % à 40 % lance le projet, le solde est réglé à la livraison après validation.
