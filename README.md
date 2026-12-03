@@ -112,6 +112,27 @@ perd en silence.
 `docs/pages/legal.html` contient un commentaire HTML listant les mentions obligatoires
 manquantes (forme juridique, numéro d'immatriculation, adresse, directeur de la publication).
 
+## Référencement (SEO)
+
+Le site est préparé pour être trouvé par les moteurs de recherche :
+
+- **Données structurées** (schema.org) : `Organization`, `WebSite`, `Service` × 4 sur l'accueil,
+  `FAQPage` (les 5 questions fréquentes) et `BreadcrumbList` sur chaque page. Ce sont ces balises
+  qui permettent d'obtenir des résultats enrichis (prix, questions, fil d'Ariane) dans Google.
+- **`sitemap.xml`** avec les dates de modification, et **`robots.txt`** qui le désigne.
+- **Balises de partage** Open Graph / Twitter, canonique, titre et description uniques par page.
+- **IndexNow** : la clé `e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3` est publiée à la racine
+  (fichier `e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3.txt`). Soumission envoyée à Bing, Yandex et partenaires.
+
+Deux leviers restent manuels, et ils sont importants :
+
+1. **Google Search Console** (indispensable) : aller sur [search.google.com/search-console](https://search.google.com/search-console),
+   ajouter la propriété `https://syfha-tech-systems.github.io`, puis *Index > Sitemaps* > soumettre
+   `https://syfha-tech-systems.github.io/sitemap.xml`. C'est ce qui fait apparaître le site dans Google en quelques jours.
+2. **Un nom de domaine en propre** (ex. `syfha-tech-systems.com` ou `.bj`) : les adresses en
+   `*.github.io` et `*.vercel.app` sont faibles en référencement. Un domaine propre est le plus gros
+   gain possible une fois le site indexé.
+
 ## Respect de la vie privée
 
 Le site n'utilise aucun cookie, aucun outil de mesure d'audience et aucune ressource
