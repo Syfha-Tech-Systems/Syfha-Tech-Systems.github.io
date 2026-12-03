@@ -37,6 +37,10 @@ manipulation, une fois pour toutes :
 
 Ensuite chaque `git push` sur `main` republie le site automatiquement.
 
+**Adresse actuelle :** <https://syfhats01.github.io/>. Le dépôt s'appelle
+`Syfhats01.github.io`, ce qui le fait servir à la racine du domaine. Un dépôt
+ordinaire serait servi dans un sous-dossier : `https://votre-compte.github.io/mon-depot/`.
+
 Le workflow exécute `scripts/build.py`, qui prépare une copie correcte pour
 l'adresse finale : les balises de partage (canonical, Open Graph, sitemap, robots)
 et les chemins de la page 404 sont adaptés au sous-dossier du dépôt. C'est ce qui
