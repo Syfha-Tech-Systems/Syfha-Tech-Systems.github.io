@@ -50,6 +50,12 @@ là où elle apporte un gain mesurable.
 - Contact : https://nexora-red-omega.vercel.app/pages/contact.html
 - Fiche officielle (Google Docs) : https://docs.google.com/document/d/1-EC5XJSrnRa8hvbAAHSw8PFcHR2UbnQSxlPX0mQxshE/edit
 - Page GitHub de l’entreprise : https://github.com/Syfha-Tech-Systems
+- Gist de présentation : https://gist.github.com/Syfha-Tech-Systems/7d9741012c9b1e19ff049ac84b5c6266
+- Coordonnées et services (Google Sheets) : https://docs.google.com/spreadsheets/d/1-qDzT5MMTkftubChAXf1Ui-96S0SJZ2eaC0g86MvJgc/edit
+- Présentation de l’entreprise (Google Docs) : https://docs.google.com/document/d/1m2oevwqV3lwkhb2An6TemnDnVMEVUYfYHwVJfijwKpA/edit
+- Parakou et les PME (Telegraph) : https://telegra.ph/SYFHA-Tech-Systems-à-Parakou--services-numériques-pour-PME-12-03
+- Nettoyage de données (Telegraph) : https://telegra.ph/SYFHA-Tech-Systems--nettoyer-une-base-de-données-clients-12-03
+- Assistant WhatsApp (Telegraph) : https://telegra.ph/SYFHA-Tech-Systems--assistant-WhatsApp-pour-entreprise-utile-ou-gadget-12-03
 
 ## Conditions commerciales
 Un acompte de 30 % à 40 % lance le projet, le solde est réglé à la livraison après validation.
