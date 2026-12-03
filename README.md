@@ -32,7 +32,7 @@ qui travaillent sur des bases de données qu'elles ne leur font plus confiance.
 ## Contact
 
 - **WhatsApp / téléphone :** +229 01 43 18 47 06
-- **E-mail :** nexoraentre1@gmail.com
+- **E-mail :** syfhatechsysteme@gmail.com
 - **Site :** https://syfha-tech-systems.github.io/
 - **Zones d'intervention :** https://syfha-tech-systems.github.io/pages/zones.html
 - **Guides pratiques :** https://syfha-tech-systems.github.io/pages/ressources.html
@@ -108,7 +108,7 @@ Copier le contenu de `docs/`, ou celui de `dist/` après `python3 scripts/build.
 | :-- | :-- |
 | Nom de l'entreprise | Rechercher `SYFHA Tech Systems` dans `docs/` |
 | Numéro WhatsApp / téléphone | Rechercher `2290143184706` et `43 18 47 06` dans `docs/`, `js/main.js` compris |
-| Adresse e-mail | Rechercher `nexoraentre1@gmail.com` dans `docs/` — c'est elle qui reçoit les demandes |
+| Adresse e-mail | Rechercher `syfhatechsysteme@gmail.com` dans `docs/` — c'est elle qui reçoit les demandes |
 | Nom de domaine | Rechercher `nexora-red-omega.vercel.app` dans `docs/` (canonical, og:url, og:image, sitemap, robots) puis relancer les tests |
 | Couleurs | Variables en tête de `docs/css/style.css` (`:root`) |
 | Logo | `docs/assets/logo/syfha-logo.svg` ; versions prêtes à l'emploi dans `brand/logo/` |
@@ -131,7 +131,7 @@ Profile** (fiche établissement, indispensable pour apparaître sur Google Maps 
 
 ## Formulaire de contact
 
-Les demandes partent vers `nexoraentre1@gmail.com` via [FormSubmit](https://formsubmit.co).
+Les demandes partent vers `syfhatechsysteme@gmail.com` via [FormSubmit](https://formsubmit.co).
 À la toute première utilisation, FormSubmit envoie un e-mail d'activation à cette adresse :
 il faut cliquer sur le lien qu'il contient.
 

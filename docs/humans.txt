@@ -2,5 +2,5 @@ Site : https://nexora-red-omega.vercel.app/
 Entreprise : SYFHA Tech Systems
 Localisation : Parakou, Bénin
 Métier : automatisation des tâches, nettoyage de données, applications sur mesure, réponses automatiques aux clients
-Contact : nexoraentre1@gmail.com · +229 01 43 18 47 06
+Contact : syfhatechsysteme@gmail.com · +229 01 43 18 47 06
 Site conçu comme un site statique : HTML, CSS et un peu de JavaScript, sans framework ni dépendance externe.

@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const EMAIL = "nexoraentre1@gmail.com";
+  const EMAIL = "syfhatechsysteme@gmail.com";
   const WHATSAPP = "https://wa.me/2290143184706";
 
   document.addEventListener("DOMContentLoaded", () => {

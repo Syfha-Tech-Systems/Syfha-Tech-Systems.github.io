@@ -397,7 +397,7 @@ report("Pied de page identique sur toutes les pages (plus de variantes d'une pag
 report("Aucun lien WhatsApp collé au milieu d'une phrase des pages légales",
        not any(re.search(r"</a>\s*<a href=\"https://wa\.me[^>]*class=\"footer-contact-item\"", pages[r].src) for r in ["pages/legal.html", "pages/cgv.html", "pages/privacy.html"]))
 report("Coordonnées cohérentes partout (même e-mail, même numéro WhatsApp)",
-       all(set(re.findall(r"[\w.]+@[\w.]+\.\w+", p.src)) <= {"nexoraentre1@gmail.com"} and set(re.findall(r"wa\.me/(\d+)", p.src)) <= {"2290143184706"} for p in pages.values()))
+       all(set(re.findall(r"[\w.]+@[\w.]+\.\w+", p.src)) <= {"syfhatechsysteme@gmail.com"} and set(re.findall(r"wa\.me/(\d+)", p.src)) <= {"2290143184706"} for p in pages.values()))
 
 # ---------------------------------------------------------------------------
 # POSITIONNEMENT ET IDENTITÉ : un ton d'entreprise, pas de start-up « IA »
@@ -458,7 +458,7 @@ missing_contact = [r for r, p in pages.items()
                    if "SYFHA Tech Systems" not in p.src or "2290143184706" not in p.src]
 report("Nom « SYFHA Tech Systems » et numéro de téléphone présents sur toutes les pages",
        not missing_contact, str(missing_contact))
-ANCIENS_PROTEGES = ("nexoraentre1@gmail.com", "nexora-red-omega.vercel.app")
+ANCIENS_PROTEGES = ("syfhatechsysteme@gmail.com", "nexora-red-omega.vercel.app")
 reste_nom = []
 for r, p in pages.items():
     texte = p.src
