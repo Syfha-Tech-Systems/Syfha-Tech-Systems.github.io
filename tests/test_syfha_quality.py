@@ -24,6 +24,7 @@ PAGES = [
     "index.html",
     "pages/services.html",
     "pages/projects.html",
+    "pages/zones.html",
     "pages/ressources.html",
     "pages/automatiser-taches-repetitives.html",
     "pages/nettoyer-base-donnees.html",
