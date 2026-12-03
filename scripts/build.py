@@ -51,11 +51,12 @@ def detect_site_and_base():
     if repo and not site:
         owner, _, name = repo.partition("/")
         if name.lower().endswith(".github.io"):
-            site = f"https://{name}"
+            # site personnel : servi à la racine du domaine, toujours en minuscules
+            site = f"https://{name.lower()}"
             base = ""
         else:
             actor = os.environ.get("GITHUB_ACTOR", owner)
-            site = f"https://{actor}.github.io/{name}"
+            site = f"https://{actor.lower()}.github.io/{name}"
             base = f"/{name}"
 
     if os.environ.get("VERCEL") and not site:
