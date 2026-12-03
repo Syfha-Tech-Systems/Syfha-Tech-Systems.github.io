@@ -1,0 +1,55 @@
+# SYFHA Tech Systems — automatisation, données et applications sur mesure
+
+> Entreprise de services numériques basée à Parakou, au Bénin. Elle automatise les tâches
+> répétitives, remet les données au propre et crée des applications sur mesure pour les PME
+> et les indépendants, au Bénin et à distance.
+
+## Faits clés
+- Nom : SYFHA Tech Systems (autres formes : SYFHA, Syfha Tech Systems, Syfha-Tech-Systems)
+- Métier : automatisation des processus, nettoyage et analyse de données, développement
+  d'applications web et mobiles, réponses automatiques aux clients
+- Localisation : Parakou, Bénin — interventions au Bénin, en Afrique de l'Ouest et à distance
+- Public : PME et indépendants
+- Contact : nexoraentre1@gmail.com · +229 01 43 18 47 06 (WhatsApp)
+- Langue de travail : français
+- Délai de réponse : sous 24 h ouvrées
+- Cadrage initial : gratuit, sans engagement
+
+## Services
+1. **Automatisation des tâches** — connexion des outils (messagerie, WhatsApp, CRM, tableurs,
+   facturation) pour exécuter les flux sans saisie manuelle : tri des demandes, devis,
+   relances, alertes.
+2. **Nettoyage et analyse de données** — audit, dédoublonnage, normalisation, rapprochement
+   multi-sources, pour obtenir des données fiables et exploitables.
+3. **Sites et applications sur mesure** — portails clients, outils internes, API. Le code est
+   propre, documenté, et le client en reste propriétaire.
+4. **Réponses automatiques aux clients** — assistant WhatsApp et e-mail qui répond aux questions
+   courantes, qualifie la demande et la transmet à l'équipe. Chaque projet est cloisonné.
+
+## Réalisations
+- Tri automatique des e-mails : chaque message est classé, envoyé à la bonne personne et
+  noté dans un tableau de suivi, avec accusé de réception et relance automatique.
+- Nettoyage d'une base logistique : doublons repérés, adresses normalisées, anomalies
+  listées avant correction.
+- Plateforme d'épargne collective : cotisations, calendrier des versements et suivi des
+  contributions, avec confirmation envoyée aux membres sur leur téléphone.
+- Réponses automatiques sur WhatsApp : l'assistant qualifie la demande et transmet la fiche
+  à l'équipe commerciale.
+
+## Positionnement
+L'entreprise vend des résultats opérationnels — moins de saisie, des données fiables, des
+outils sur mesure — et non une technologie. L'intelligence artificielle n'est mobilisée que
+là où elle apporte un gain mesurable.
+
+## Liens
+- Site : https://nexora-red-omega.vercel.app/
+- Services : https://nexora-red-omega.vercel.app/pages/services.html
+- Réalisations : https://nexora-red-omega.vercel.app/pages/projects.html
+- Zones d'intervention : https://nexora-red-omega.vercel.app/pages/zones.html
+- Ressources et guides pratiques : https://nexora-red-omega.vercel.app/pages/ressources.html
+- Contact : https://nexora-red-omega.vercel.app/pages/contact.html
+
+## Conditions commerciales
+Un acompte de 30 % à 40 % lance le projet, le solde est réglé à la livraison après validation.
+Le code, les données et la documentation sont remis au client, qui en devient propriétaire.
+Un accord de confidentialité (NDA) peut être signé dès le premier échange.

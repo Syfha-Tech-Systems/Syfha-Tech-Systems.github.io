@@ -1,11 +1,49 @@
-# SYFHA Tech Systems — site vitrine
+# SYFHA Tech Systems
 
-Site statique (HTML, CSS, un peu de JavaScript), sans framework, sans base de données
-et sans serveur : les pages publiées dans `docs/` fonctionnent telles quelles sur
-n'importe quel hébergeur statique (GitHub Pages, Vercel, un simple dossier).
+**Automatisation, données et applications sur mesure — Parakou, Bénin.**
 
-Seul le formulaire de contact s'appuie sur un service externe (FormSubmit) pour
-transformer la demande en e-mail. Tout le reste est autonome.
+SYFHA Tech Systems aide les PME et les indépendants à gagner du temps : moins de saisie,
+des données fiables, des outils faits pour leur façon de travailler.
+
+**Site :** https://syfha-tech-systems.github.io/
+
+---
+
+## Ce que nous faisons
+
+| Service | Concrètement |
+| :-- | :-- |
+| **Automatisation des tâches** | Vos outils (messagerie, WhatsApp, CRM, tableurs, facturation) se parlent enfin : tri des demandes, devis, relances et alertes sans saisie manuelle. |
+| **Nettoyage et analyse de données** | Audit, dédoublonnage, normalisation et rapprochement multi-sources, pour des données sur lesquelles vous pouvez compter. |
+| **Sites et applications sur mesure** | Portails clients, outils internes, API. Simple à utiliser, rapide sur smartphone, et le code vous appartient. |
+| **Réponses automatiques aux clients** | Un assistant répond sur WhatsApp et par e-mail, qualifie la demande et la transmet à votre équipe. |
+
+## Pour qui
+
+Des entreprises qui perdent des heures à copier des informations d'un outil à l'autre, ou
+qui travaillent sur des bases de données qu'elles ne leur font plus confiance.
+
+## Comment ça se passe
+
+1. **Échange initial** — WhatsApp, téléphone ou visio. Gratuit, sans engagement, réponse sous 24 h ouvrées.
+2. **Proposition écrite** — ce qui sera livré, dans quels délais, pour quel prix.
+3. **Livraison** — vous validez, on ajuste, on documente. Le code et les données sont à vous.
+
+## Contact
+
+- **WhatsApp / téléphone :** +229 01 43 18 47 06
+- **E-mail :** nexoraentre1@gmail.com
+- **Site :** https://syfha-tech-systems.github.io/
+- **Zones d'intervention :** https://syfha-tech-systems.github.io/pages/zones.html
+- **Guides pratiques :** https://syfha-tech-systems.github.io/pages/ressources.html
+
+---
+
+# Documentation technique
+
+Ce dépôt contient le site vitrine : un site statique (HTML, CSS, un peu de JavaScript),
+sans framework, sans base de données et sans serveur. Seul le formulaire de contact s'appuie
+sur un service externe (FormSubmit) pour transformer la demande en e-mail.
 
 ## Aperçu en local
 
@@ -20,68 +58,47 @@ python3 -m http.server 8000 --directory docs
 python3 tests/test_syfha_quality.py
 ```
 
-La suite vérifie, sans rien installer : sécurité (pas de secret, CSP stricte, aucun style
-ni script en ligne, liens sortants), standards modernes, accessibilité (labels, cibles
-tactiles), performance (dimensions des images, poids des pages), liens et ancres cassés,
-balises de partage, cohérence de l'en-tête et du pied de page, et la présence du nom et
-du numéro de téléphone attendus.
+La suite vérifie, sans rien installer : sécurité (pas de secret, CSP stricte, aucun style ni
+script en ligne, liens sortants), standards modernes, accessibilité (labels, cibles tactiles),
+performance (dimensions des images, poids des pages), liens et ancres cassés, balises de
+partage, cohérence de l'en-tête et du pied de page, présence du nom et du numéro attendus,
+et la préparation à la publication sur un hébergeur statique.
 
 ## Publier le site
 
-### 1. GitHub Pages (recommandé)
+### GitHub Pages (recommandé)
 
-Le dépôt contient déjà le workflow `.github/workflows/deploy-pages.yml`. Une seule
-manipulation, une fois pour toutes :
+Le workflow `.github/workflows/deploy-pages.yml` publie à chaque envoi sur `main`. Un seul
+réglage, une fois pour toutes : **Settings → Pages → Source → « GitHub Actions »**.
 
-> **Settings → Pages → Source → « GitHub Actions »**
+`scripts/build.py` prépare la copie publiable pour l'adresse visée : les balises de partage
+(canonical, Open Graph, sitemap, robots) et les chemins de la page 404 sont adaptés au
+sous-dossier. Le dépôt s'appelle `Syfha-Tech-Systems.github.io` : le site est donc servi à la
+racine de https://syfha-tech-systems.github.io/.
 
-Ensuite chaque `git push` sur `main` republie le site automatiquement.
+### Tout autre hébergement statique
 
-**Adresse actuelle :** <https://syfha-tech-systems.github.io/>. Le dépôt s'appelle
-`Syfha-Tech-Systems.github.io`, ce qui le fait servir à la racine du domaine. Un dépôt
-ordinaire serait servi dans un sous-dossier : `https://votre-compte.github.io/mon-depot/`.
-
-Le workflow exécute `scripts/build.py`, qui prépare une copie correcte pour
-l'adresse finale : les balises de partage (canonical, Open Graph, sitemap, robots)
-et les chemins de la page 404 sont adaptés au sous-dossier du dépôt. C'est ce qui
-rend la publication juste sur une adresse du type
-`https://votre-compte.github.io/mon-depot/`.
-
-Pour tester la préparation en local :
-
-```bash
-python3 scripts/build.py --site https://votre-compte.github.io/mon-depot --base /mon-depot --out dist
-python3 -m http.server 8000 --directory dist
-```
-
-### 2. Déploiement Vercel (actuellement en production)
-
-Le projet Vercel est relié à ce dépôt et publie le dossier `docs/` (voir `vercel.json`).
-Chaque `git push` sur `main` redéploie. Aucune étape de build côté Vercel.
-
-### 3. Tout autre hébergement statique
-
-Copier le contenu de `docs/`, ou celui de `dist/` après avoir lancé `scripts/build.py`
-avec l'adresse de destination.
+Copier le contenu de `docs/`, ou celui de `dist/` après `python3 scripts/build.py --out dist`.
 
 ## Structure
 
 ```text
 .
-├── docs/                  ← le site (c'est ce dossier qui est publié)
-│   ├── index.html           Accueil : offre, services, réalisations, méthode, contact
-│   ├── 404.html             Page introuvable
-│   ├── pages/               services · réalisations · à propos · contact · mentions légales · CGV · confidentialité
-│   ├── css/style.css        Feuille de style unique (nojs.css : repli sans JavaScript)
-│   ├── js/main.js           Menu mobile, apparition au défilement, formulaire
-│   ├── assets/              Logo (SVG), icônes, images (WebP), polices, image de partage
-│   ├── robots.txt · sitemap.xml · .nojekyll
+├── docs/                    ← le site (c'est ce dossier qui est publié)
+│   ├── index.html             Accueil
+│   ├── 404.html
+│   ├── pages/                 services · réalisations · zones · ressources · guides · à propos · contact · mentions légales · CGV · confidentialité
+│   ├── css/style.css          Feuille de style unique (nojs.css : repli sans JavaScript)
+│   ├── js/main.js             Menu mobile, apparition au défilement, formulaire
+│   ├── assets/                Logo, icônes, images, polices, image de partage
+│   ├── llms.txt               Fiche factuelle pour les assistants IA
+│   ├── humans.txt · feed.xml · robots.txt · sitemap.xml · .nojekyll
 │
-├── scripts/build.py       Prépare une copie publiable pour un hôte donné
-├── .github/workflows/     Publication automatique sur GitHub Pages
+├── scripts/build.py         Prépare une copie publiable pour un hôte donné
+├── .github/workflows/       Publication automatique sur GitHub Pages
 ├── tests/test_syfha_quality.py
-├── brand/                 Logos prêts à l'emploi, anciennes marques, sources des visuels (non publiés)
-├── vercel.json            En-têtes de sécurité, dossier publié
+├── brand/                   Logos prêts à l'emploi et sources des visuels (non publiés)
+├── vercel.json              En-têtes de sécurité, dossier publié
 └── README.md
 ```
 
@@ -89,53 +106,41 @@ avec l'adresse de destination.
 
 | Quoi | Où |
 | :-- | :-- |
-| Nom de l'entreprise | Rechercher `SYFHA Tech Systems` dans `docs/` (titres, textes, balises de partage) |
+| Nom de l'entreprise | Rechercher `SYFHA Tech Systems` dans `docs/` |
 | Numéro WhatsApp / téléphone | Rechercher `2290143184706` et `43 18 47 06` dans `docs/`, `js/main.js` compris |
-| Adresse e-mail | Rechercher `nexoraentre1@gmail.com` dans `docs/` et mettre à jour `docs/js/main.js` + l'action du formulaire. **C'est l'adresse qui reçoit les demandes : penser à l'activer chez FormSubmit.** |
+| Adresse e-mail | Rechercher `nexoraentre1@gmail.com` dans `docs/` — c'est elle qui reçoit les demandes |
 | Nom de domaine | Rechercher `nexora-red-omega.vercel.app` dans `docs/` (canonical, og:url, og:image, sitemap, robots) puis relancer les tests |
-| Couleurs | Variables en tête de `docs/css/style.css` (`:root`) : bleu nuit, papier, ambre pour les boutons et le point du logo, bleu-vert pour les liens |
-| Logo | `docs/assets/logo/syfha-logo.svg`. `brand/logo/` contient les versions sur fond clair et sombre (SVG et PNG), le monogramme « S. » et un avatar 512 px pour WhatsApp et les réseaux. |
-| Polices | `docs/assets/fonts/` (Fraunces pour les titres, Figtree pour le texte, licence OFL dans `OFL.txt`) |
+| Couleurs | Variables en tête de `docs/css/style.css` (`:root`) |
+| Logo | `docs/assets/logo/syfha-logo.svg` ; versions prêtes à l'emploi dans `brand/logo/` |
+| Polices | `docs/assets/fonts/` (Fraunces pour les titres, Figtree pour le texte, licence OFL) |
 | Textes d'une page | Directement dans le fichier `.html` correspondant |
-| Visuels du portfolio | `docs/assets/projects/` (WebP). Les maquettes « épargne collective » et « agent WhatsApp » sont dessinées dans `brand/mockups/*.html` : modifier le fichier, l'ouvrir dans un navigateur à 1200 × 800 et exporter une capture. À remplacer par de vraies captures dès qu'elles existent. |
+| Visuels du portfolio | `docs/assets/projects/` (WebP) ; sources dans `brand/mockups/` |
+
+## Référencement
+
+- **Données structurées** schema.org : `Organization` (avec `sameAs`, fondateur, zone
+  d'intervention), `WebSite`, `Service` × 4, `FAQPage`, `BreadcrumbList`.
+- **`llms.txt`** : fiche factuelle consultée par les assistants IA.
+- **`feed.xml`** : flux RSS déclaré dans le `<head>`.
+- **`sitemap.xml`** (dates, fréquence, priorité) et **`robots.txt`**.
+- **IndexNow** : soumission aux moteurs Bing, Yandex, Seznam, Naver.
+- **Profil GitHub** : le champ « site » et la biographie pointent vers le site.
+
+Deux leviers restent manuels et sont décisifs : **Google Search Console** et **Google Business
+Profile** (fiche établissement, indispensable pour apparaître sur Google Maps à Parakou).
 
 ## Formulaire de contact
 
 Les demandes partent vers `nexoraentre1@gmail.com` via [FormSubmit](https://formsubmit.co).
-**À la toute première utilisation**, FormSubmit envoie un e-mail d'activation à cette
-adresse : il faut cliquer sur le lien qu'il contient. Tant que ce n'est pas fait, le site
-affiche honnêtement un message d'échec avec les liens WhatsApp et e-mail, et rien ne se
-perd en silence.
+À la toute première utilisation, FormSubmit envoie un e-mail d'activation à cette adresse :
+il faut cliquer sur le lien qu'il contient.
 
 ## À compléter avant la mise en ligne officielle
 
-`docs/pages/legal.html` contient un commentaire HTML listant les mentions obligatoires
-manquantes (forme juridique, numéro d'immatriculation, adresse, directeur de la publication).
-
-## Référencement (SEO)
-
-Le site est préparé pour être trouvé par les moteurs de recherche :
-
-- **Données structurées** (schema.org) : `Organization`, `WebSite`, `Service` × 4 sur l'accueil,
-  `FAQPage` (les 5 questions fréquentes) et `BreadcrumbList` sur chaque page. Ce sont ces balises
-  qui permettent d'obtenir des résultats enrichis (prix, questions, fil d'Ariane) dans Google.
-- **`sitemap.xml`** avec les dates de modification, et **`robots.txt`** qui le désigne.
-- **Balises de partage** Open Graph / Twitter, canonique, titre et description uniques par page.
-- **IndexNow** : la clé `e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3` est publiée à la racine
-  (fichier `e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3.txt`). Soumission envoyée à Bing, Yandex et partenaires.
-
-Deux leviers restent manuels, et ils sont importants :
-
-1. **Google Search Console** (indispensable) : aller sur [search.google.com/search-console](https://search.google.com/search-console),
-   ajouter la propriété `https://syfha-tech-systems.github.io`, puis *Index > Sitemaps* > soumettre
-   `https://syfha-tech-systems.github.io/sitemap.xml`. C'est ce qui fait apparaître le site dans Google en quelques jours.
-2. **Un nom de domaine en propre** (ex. `syfha-tech-systems.com` ou `.bj`) : les adresses en
-   `*.github.io` et `*.vercel.app` sont faibles en référencement. Un domaine propre est le plus gros
-   gain possible une fois le site indexé.
+`docs/pages/legal.html` contient un commentaire listant les mentions obligatoires manquantes
+(forme juridique, numéro d'immatriculation, adresse, directeur de la publication).
 
 ## Respect de la vie privée
 
-Le site n'utilise aucun cookie, aucun outil de mesure d'audience et aucune ressource
-externe (les polices sont hébergées avec le site). Il n'y a donc pas de bandeau de
-consentement. Si un outil de mesure est ajouté un jour, il faudra remettre un bandeau
-et mettre à jour `docs/pages/privacy.html`.
+Aucun cookie, aucun outil de mesure d'audience, aucune ressource externe. Les polices sont
+hébergées avec le site.

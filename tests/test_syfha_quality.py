@@ -315,7 +315,8 @@ for r, p in pages.items():
 for u in re.findall(r"url\(\"?([^)\"#]+)", css):
     if not u.startswith("data:"):
         referenced.add((PUBLIC / "css" / u).resolve())
-referenced |= {(PUBLIC / ".nojekyll").resolve(), (PUBLIC / "404.html").resolve(), (PUBLIC / "e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3.txt").resolve(), (PUBLIC / "css/nojs.css").resolve(), (PUBLIC / "favicon.ico").resolve(), (PUBLIC / "assets/og/syfha-og.png").resolve(), (PUBLIC / "assets/fonts/OFL.txt").resolve(), (PUBLIC / "robots.txt").resolve(), (PUBLIC / "sitemap.xml").resolve(), (PUBLIC / "assets/logo/icon-192.png").resolve()}
+referenced |= {(PUBLIC / ".nojekyll").resolve(), (PUBLIC / "llms.txt").resolve(),
+                (PUBLIC / "humans.txt").resolve(), (PUBLIC / "feed.xml").resolve(), (PUBLIC / "404.html").resolve(), (PUBLIC / "e7c4a91b3f2d58b6a0c1e4f7d2b9a6c3.txt").resolve(), (PUBLIC / "css/nojs.css").resolve(), (PUBLIC / "favicon.ico").resolve(), (PUBLIC / "assets/og/syfha-og.png").resolve(), (PUBLIC / "assets/fonts/OFL.txt").resolve(), (PUBLIC / "robots.txt").resolve(), (PUBLIC / "sitemap.xml").resolve(), (PUBLIC / "assets/logo/icon-192.png").resolve()}
 orphans = [str(f.relative_to(PUBLIC)) for f in PUBLIC.rglob("*") if f.is_file() and f.resolve() not in referenced]
 report("Aucun fichier orphelin dans docs/ (tout ce qui est publié est utilisé)", not orphans, str(orphans))
 report("Aucun test ni README publié sur le site (ils sont hors de docs/)", not (PUBLIC / "tests").exists() and not list(PUBLIC.glob("*.md")) and not list(PUBLIC.glob("*.py")))

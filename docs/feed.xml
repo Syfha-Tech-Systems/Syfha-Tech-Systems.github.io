@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>SYFHA Tech Systems — actualités</title>
+    <link>https://nexora-red-omega.vercel.app/</link>
+    <description>Guides pratiques sur l’automatisation, la qualité des données, les applications sur mesure et les réponses automatiques aux clients.</description>
+    <language>fr</language>
+    <item>
+      <title>Automatiser les tâches répétitives : par où commencer ?</title>
+      <link>https://nexora-red-omega.vercel.app/pages/automatiser-taches-repetitives.html</link>
+      <guid isPermaLink="true">https://nexora-red-omega.vercel.app/pages/automatiser-taches-repetitives.html</guid>
+      <description>Les signes qu’une tâche mérite d’être automatisée, le bon ordre pour s’y prendre, et ce qu’il faut attendre.</description>
+      <pubDate>2026-12-03T09:00:00+01:00</pubDate>
+    </item>
+    <item>
+      <title>Nettoyer une base de données clients : la méthode en 5 étapes</title>
+      <link>https://nexora-red-omega.vercel.app/pages/nettoyer-base-donnees.html</link>
+      <guid isPermaLink="true">https://nexora-red-omega.vercel.app/pages/nettoyer-base-donnees.html</guid>
+      <description>Doublons, adresses mal écrites, formats incohérents : une méthode en 5 étapes pour assainir une base et la garder propre.</description>
+      <pubDate>2026-12-03T09:00:00+01:00</pubDate>
+    </item>
+    <item>
+      <title>Un assistant WhatsApp pour son entreprise : utile ou gadget ?</title>
+      <link>https://nexora-red-omega.vercel.app/pages/assistant-whatsapp-entreprise.html</link>
+      <guid isPermaLink="true">https://nexora-red-omega.vercel.app/pages/assistant-whatsapp-entreprise.html</guid>
+      <description>Ce qu’un assistant WhatsApp automatise vraiment, ce qu’il doit laisser à un humain, et comment le mettre en place sans risque.</description>
+      <pubDate>2026-12-03T09:00:00+01:00</pubDate>
+    </item>
+    <item>
+      <title>Nos zones d’intervention</title>
+      <link>https://nexora-red-omega.vercel.app/pages/zones.html</link>
+      <guid isPermaLink="true">https://nexora-red-omega.vercel.app/pages/zones.html</guid>
+      <description>Basés à Parakou, au Bénin : sur place comme à distance.</description>
+      <pubDate>2026-12-03T09:00:00+01:00</pubDate>
+    </item>
+  </channel>
+</rss>
