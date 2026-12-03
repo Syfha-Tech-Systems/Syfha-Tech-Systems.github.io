@@ -37,8 +37,8 @@ manipulation, une fois pour toutes :
 
 Ensuite chaque `git push` sur `main` republie le site automatiquement.
 
-**Adresse actuelle :** <https://syfhats01.github.io/>. Le dépôt s'appelle
-`Syfhats01.github.io`, ce qui le fait servir à la racine du domaine. Un dépôt
+**Adresse actuelle :** <https://syfha-tech-systems.github.io/>. Le dépôt s'appelle
+`Syfha-Tech-Systems.github.io`, ce qui le fait servir à la racine du domaine. Un dépôt
 ordinaire serait servi dans un sous-dossier : `https://votre-compte.github.io/mon-depot/`.
 
 Le workflow exécute `scripts/build.py`, qui prépare une copie correcte pour
