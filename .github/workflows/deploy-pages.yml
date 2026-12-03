@@ -52,3 +52,5 @@ jobs:
       - name: Mettre en ligne
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Dernière mise à jour : vérification de la prise en compte du workflow par GitHub.
